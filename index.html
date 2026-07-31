@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NanTek - Gaming & Recompensas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b0f19;
+      color: #ffffff;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* MARQUESINA DE TEXTO EN MOVIMIENTO */
+    .ticker-bar {
+      background: linear-gradient(90deg, #ff0055, #7a00ff);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .ticker-content {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ENCABEZADO / NAVEGACIÓN */
+    header {
+      background-color: #121829;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1f293d;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #00d2ff;
+    }
+
+    nav a {
+      color: #a0aec0;
+      text-decoration: none;
+      margin-left: 15px;
+      font-size: 0.9rem;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    /* SECCIÓN DE NOTICIAS / CARDS */
+    .article-card {
+      background-color: #1a2035;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #2a344d;
+    }
+
+    .article-card h2 {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .article-card p {
+      color: #a0aec0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #00d2ff22;
+      color: #00d2ff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    /* SECCIÓN DE ACTIVIDAD EN VIVO */
+    .live-activity {
+      background-color: #141c2e;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid #00d2ff44;
+    }
+
+    .live-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .status-dot {
+      height: 10px;
+      width: 10px;
+      background-color: #00ff66;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px #00ff66;
+    }
+
+    .comment-feed {
+      font-size: 0.85rem;
+      color: #cbd5e0;
+      background: #0d1322;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    /* HERRAMIENTA SENSO HUB (CALIBRADOR) */
+    .tool-box {
+      background: linear-gradient(135deg, #1f293d, #111827);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background-color: #0f172a;
+      color: #fff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #00d2ff;
+      color: #000;
+      font-weight: bold;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* MODAL EMERGENTE (ADX360 / RECOMPENSAS) */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(6px); /* EFECTO DIFUMINADO DE FONDO */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      color: #111111;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 24px;
+      padding: 28px 20px 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background-color: #d1d5db;
+      border-radius: 2px;
+      margin: 0 auto 15px auto;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .btn-option {
+      width: 100%;
+      background-color: #18181b;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-option:hover {
+      background-color: #27272a;
+    }
+
+    .btn-option:active {
+      transform: scale(0.98);
+    }
+
+    .subtitle-text {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin: 10px 0 15px;
+    }
+
+    .watermark {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MARQUESINA -->
+  <div class="ticker-bar">
+    <div class="ticker-content">
+      🔥 GANA SKINS EXCLUSIVAS ◆ ⚡ GANA EVOLUTIVAS ◆ 💎 GANA DIAMANTES ◆ 🎫 GANA PASES ◆ 💰 GANA DINERO CON NOSOTROS ◆ 🔥 GANA SKINS EXCLUSIVAS ◆ ⚡ GANA EVOLUTIVAS ◆ 💎 GANA DIAMANTES ◆
+    </div>
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="logo">NanTek</div>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#">Juegos</a>
+      <a href="#">Teléfonos</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    
+    <!-- ACTIVIDAD EN VIVO -->
+    <div class="live-activity">
+      <div class="live-header">
+        <span><span class="status-dot"></span> <strong>1,452</strong> Activos ahora</span>
+        <span style="color: #00d2ff;">389 Premios hoy</span>
+      </div>
+      <div class="comment-feed" id="live-comment">
+        💬 <strong>DomiFF:</strong> ¡Me acaban de llegar los diamantes! 💎
+      </div>
+    </div>
+
+    <!-- SECCIÓN SENSOHUB -->
+    <div class="tool-box">
+      <h3>SENSOHUB</h3>
+      <p style="font-size: 0.85rem; color: #a0aec0; margin-bottom: 10px;">Sensibilidades calibradas para tu celular</p>
+      <select id="brandSelect" onchange="updateModels()">
+        <option value="">Selecciona tu marca</option>
+        <option value="Samsung">Samsung</option>
+        <option value="Xiaomi">Xiaomi</option>
+        <option value="Motorola">Motorola</option>
+        <option value="iPhone">Apple</option>
+      </select>
+      <select id="modelSelect">
+        <option value="">Selecciona tu modelo</option>
+      </select>
+      <button class="btn-submit" onclick="alert('Sensibilidad generada y copiada al portapapeles!')">Ver Sensibilidad</button>
+    </div>
+
+    <!-- NOTICIAS / ARTÍCULOS -->
+    <div class="article-card">
+      <span class="tag">EVENTO RECIENTE</span>
+      <h2>Skin Esencia Oscura en Free Fire: cómo conseguirla GRATIS</h2>
+      <p>Descubre los mejores trucos y la dinámica oficial para reclamar la skin de forma rápida...</p>
+    </div>
+
+    <div class="article-card">
+      <span class="tag">COLABORACIÓN</span>
+      <h2>Free Fire x Blue Lock: Rin Itoshi llega al Battle Royale</h2>
+      <p>Todo sobre la nueva colaboración y las fechas del evento exclusivo...</p>
+    </div>
+
+    <!-- CAPTURA DE ID -->
+    <div class="article-card">
+      <h2>DEJA TU ID DE JUGADOR</h2>
+      <input type="text" placeholder="Ingresa tu ID de Free Fire aquí...">
+      <button class="btn-submit">Participar en la dinámica</button>
+    </div>
+
+  </div>
+
+  <!-- VENTANA EMERGENTE (MODAL ADX360) -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <div class="modal-handle"></div>
+
+      <!-- PASO 1 -->
+      <div id="step-1" class="step active">
+        <h2 class="modal-title">¿Qué recompensa quieres?</h2>
+        <button class="btn-option" onclick="goToStep(2)">Skin Nuevas</button>
+        <button class="btn-option" onclick="goToStep(2)">Evolutivas</button>
+        <button class="btn-option" onclick="goToStep(2)">Nuevos Eventos</button>
+      </div>
+
+      <!-- PASO 2 -->
+      <div id="step-2" class="step">
+        <h2 class="modal-title">¿Que tipo de contenido quieres?</h2>
+        <button class="btn-option" onclick="goToStep(3)">Ver guías sobre diamantes</button>
+        <button class="btn-option" onclick="goToStep(3)">Ver contenido sobre evolutivas</button>
+        <button class="btn-option" onclick="goToStep(3)">Ver novedades de skins</button>
+      </div>
+
+      <!-- PASO 3 -->
+      <div id="step-3" class="step">
+        <h2 class="modal-title">¡Genial! Hemos encontrado tu recompensa</h2>
+        <button class="btn-option" onclick="unlockReward()">Desbloquear ahora</button>
+        <p class="subtitle-text">Mira un anuncio corto para recibir tu recompensa</p>
+      </div>
+
+      <div class="watermark">BY ADX360</div>
+    </div>
+  </div>
+
+  <script>
+    // Rotación de comentarios en vivo
+    const comments = [
+      "💬 <strong>DomiFF:</strong> ¡Me acaban de llegar los diamantes! 💎",
+      "💬 <strong>JuanitoGamer:</strong> La ruleta de FF está increíble hoy 🔥",
+      "💬 <strong>KarenFF:</strong> Me salió la skin evolutiva!! 😱",
+      "💬 <strong>NightWolf99:</strong> Pase Booyah conseguido, gracias! 👑"
+    ];
+    let commentIndex = 0;
+    setInterval(() => {
+      commentIndex = (commentIndex + 1) % comments.length;
+      document.getElementById('live-comment').innerHTML = comments[commentIndex];
+    }, 3500);
+
+    // Cambio de pasos en el Modal
+    function goToStep(stepNumber) {
+      document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+      document.getElementById(`step-${stepNumber}`).classList.add('active');
+    }
+
+    // Acción del botón Desbloquear
+    function unlockReward() {
+      alert("Cargando anuncio para liberar la recompensa...");
+    }
+
+    // Modelos dinámicos para SensoHub
+    function updateModels() {
+      const brand = document.getElementById('brandSelect').value;
+      const modelSelect = document.getElementById('modelSelect');
+      modelSelect.innerHTML = '<option value="">Selecciona tu modelo</option>';
+
+      const models = {
+        Samsung: ['Galaxy A12', 'Galaxy A32', 'Galaxy S21', 'Galaxy A54'],
+        Xiaomi: ['Redmi Note 10', 'Poco X3 Pro', 'Redmi Note 12', 'Poco F5'],
+        Motorola: ['Moto G22', 'Moto G60', 'Moto Edge 30'],
+        iPhone: ['iPhone 11', 'iPhone 12', 'iPhone 13', 'iPhone 14']
+      };
+
+      if (models[brand]) {
+        models[brand].forEach(model => {
+          const opt = document.createElement('option');
+          opt.value = model;
+          opt.textContent = model;
+          modelSelect.appendChild(opt);
+        });
+      }
+    }
+  </script>
+</body>
+  </html>
+  
